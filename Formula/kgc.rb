@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Kubectl get pods with color-coded status and last restart reason.
 class Kgc < Formula
   desc "Kubectl get pods with color-coded status and last restart reason"
   homepage "https://github.com/jessegoodier/kutils"

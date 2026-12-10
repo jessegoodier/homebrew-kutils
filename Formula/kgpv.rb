@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# List Kubernetes PersistentVolumes with PVCs, pods, zones, and sizes.
 class Kgpv < Formula
   desc "List Kubernetes PersistentVolumes with PVCs, pods, zones, and sizes"
   homepage "https://github.com/jessegoodier/kutils"

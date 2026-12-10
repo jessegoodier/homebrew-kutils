@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Kubernetes node CPU, memory, GPU, and health viewer.
 class Kgn < Formula
   desc "Kubernetes node CPU, memory, GPU, and health viewer"
   homepage "https://github.com/jessegoodier/kutils"
