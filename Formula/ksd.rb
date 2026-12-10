@@ -3,28 +3,28 @@ class Ksd < Formula
   homepage "https://github.com/jessegoodier/kutils"
   # version and sha256 values are placeholders until the first kutils release that
   # ships ksd; the kutils release workflow rewrites them automatically.
-  version "0.3.2"
+  version "0.3.3"
   license "MIT"
 
   on_macos do
     on_intel do
       url "https://github.com/jessegoodier/kutils/releases/download/v#{version}/ksd_#{version}_darwin_amd64.tar.gz"
-      sha256 "de32ac0dddf60ecdec56334d2ac73afc6c7392f6f202442bdba6ee0d4e640439" # darwin_amd64
+      sha256 "6872f0f27dffff530a6f447705beedfe1698948f8b6159adc77a7bd616506fe2" # darwin_amd64
     end
     on_arm do
       url "https://github.com/jessegoodier/kutils/releases/download/v#{version}/ksd_#{version}_darwin_arm64.tar.gz"
-      sha256 "5c0bdc95e1086d043d9d173a96dd991dc27632cb7438fcaa1ed7fde43e4fc4ff" # darwin_arm64
+      sha256 "d5d110e07059b688bbce4b19dd698bbbcb650ee112a098a7db5d543a89a42e0f" # darwin_arm64
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/jessegoodier/kutils/releases/download/v#{version}/ksd_#{version}_linux_amd64.tar.gz"
-      sha256 "5f6a01f07c1605b5ec3d0cf529aa96515b13a26db05c6b7d7982e4980f0a5d12" # linux_amd64
+      sha256 "b971a251d38d2f6e778b929397b6c2c310bc74eeb44332ed16bb85f6a71d898e" # linux_amd64
     end
     on_arm do
       url "https://github.com/jessegoodier/kutils/releases/download/v#{version}/ksd_#{version}_linux_arm64.tar.gz"
-      sha256 "113fde60ebcb87b1117b14dac0cd73cc16c0953485575d6a6dfd912a4a75ae8c" # linux_arm64
+      sha256 "358bb576db9286d89d56af173de7810a416a2b0b308f1df675710a4136484554" # linux_arm64
     end
   end
 
