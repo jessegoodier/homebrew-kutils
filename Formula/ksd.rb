@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Decode Kubernetes Secrets: kubectl get secret -oyaml with decoded values.
 class Ksd < Formula
   desc "Decode Kubernetes Secrets: kubectl get secret -oyaml with decoded values"
   homepage "https://github.com/jessegoodier/kutils"
