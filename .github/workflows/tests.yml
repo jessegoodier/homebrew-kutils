@@ -1,0 +1,86 @@
+name: Tests
+
+on:
+  pull_request:
+  push: # the kutils release workflow pushes formula updates straight to main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  HOMEBREW_NO_ANALYTICS: 1
+  HOMEBREW_NO_AUTO_UPDATE: 1
+
+jobs:
+  lint:
+    name: Style and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Also checks out this repository as the jessegoodier/kutils tap
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+
+      - name: Style
+        run: brew style jessegoodier/kutils
+
+      - name: Audit
+        run: brew audit --strict --online --tap=jessegoodier/kutils
+
+  install:
+    name: Install (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # One runner for each download the formulas offer
+        include:
+          - platform: macOS arm64
+            runner: macos-26
+          - platform: macOS amd64
+            runner: macos-26-intel
+          - platform: Linux amd64
+            runner: ubuntu-latest
+          - platform: Linux arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+
+      - name: Install and test every formula
+        run: |
+          failed=()
+          for file in "$(brew --repository jessegoodier/kutils)"/Formula/*.rb; do
+            formula="jessegoodier/kutils/$(basename "$file" .rb)"
+            echo "::group::$formula"
+            if ! { brew install --formula "$formula" && brew test "$formula"; }; then
+              failed+=("$formula")
+            fi
+            echo "::endgroup::"
+          done
+
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "::error::Failed: ${failed[*]}"
+            exit 1
+          fi
+
+  # Single status to require in a ruleset, whatever the matrix contains.
+  tests-ok:
+    name: Tests OK
+    if: always()
+    needs: [lint, install]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done
