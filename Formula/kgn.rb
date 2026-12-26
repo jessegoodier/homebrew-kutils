@@ -9,23 +9,23 @@ class Kgn < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.3/kgn_0.3.3_darwin_amd64.tar.gz"
-      sha256 "00cb191e05057fb6ad50b5ae385489e8d1a983d377513848ec8cc729abddcb8b" # darwin_amd64
+      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.4/kgn_0.3.4_darwin_amd64.tar.gz"
+      sha256 "c5e7625e90942b1342e5342718096a3d2717654c248da8b174f73143f99d590d" # darwin_amd64
     end
     on_arm do
-      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.3/kgn_0.3.3_darwin_arm64.tar.gz"
-      sha256 "1f546a24422179bf873aa36d9c8a0920b6fdf8a4713256aeec209cf022b17c87" # darwin_arm64
+      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.4/kgn_0.3.4_darwin_arm64.tar.gz"
+      sha256 "eefe06d6a7e555a9c3a354faa52e658e86aaaaa621107a12f265f0c8a43e5b0a" # darwin_arm64
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.3/kgn_0.3.3_linux_amd64.tar.gz"
-      sha256 "5838149b4035130f8e758a535ae8f3fb34c2bbcf2b75134b0b041a9ee0da9ba4" # linux_amd64
+      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.4/kgn_0.3.4_linux_amd64.tar.gz"
+      sha256 "4014a2764ae3e3cc55d6c7b9287d66f67b3d89bcac890ed79ac0c402c481edbc" # linux_amd64
     end
     on_arm do
-      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.3/kgn_0.3.3_linux_arm64.tar.gz"
-      sha256 "b78a82315b5fc45bab68d7fff6e874497209dcf8fe007a0baedd707cfab3de23" # linux_arm64
+      url "https://github.com/jessegoodier/kutils/releases/download/v0.3.4/kgn_0.3.4_linux_arm64.tar.gz"
+      sha256 "79c59b87dbb8efe0c5a6f36070438a26ac916764b823be11e4e6f7acdc42da0b" # linux_arm64
     end
   end
 
