@@ -21,6 +21,7 @@ jobs:
   lint:
     name: Style and audit
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # Also checks out this repository as the jessegoodier/kutils tap
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
@@ -47,7 +48,7 @@ jobs:
           - platform: Linux amd64
             runner: ubuntu-latest
           - platform: Linux arm64
-            runner: ubuntu-26.04-arm
+            runner: ubuntu-24.04-arm
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
 
